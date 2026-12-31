@@ -1,0 +1,6 @@
+{
+  "name": "WebP 250px Converter",
+  "description": "სურათის ლინკით 250px ზომამდე დაპატარავება, WebP ფორმატში გადაყვანა და სერვერზე ავტომატური შენახვა.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
