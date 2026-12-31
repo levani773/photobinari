@@ -49,9 +49,9 @@ export function ConversionWorkbench({ onConverted }: ConversionWorkbenchProps) {
   const [targetSize, setTargetSize] = useState<number>(200);
   const [sizeText, setSizeText] = useState<string>('200');
   const [quality, setQuality] = useState<number>(82);
-  const [removeBg, setRemoveBg] = useState<boolean>(true);
+  const [removeBg, setRemoveBg] = useState<boolean>(false);
   const [bgTolerance, setBgTolerance] = useState<number>(32);
-  const [trimEmpty, setTrimEmpty] = useState<boolean>(true);
+  const [trimEmpty, setTrimEmpty] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isAnalyzingLatest, setIsAnalyzingLatest] = useState(false);
   const [analyzedResult, setAnalyzedResult] = useState<AnalyzedImageJson | null>(null);

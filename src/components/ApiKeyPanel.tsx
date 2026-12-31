@@ -152,7 +152,7 @@ export function ApiKeyPanel() {
           format: apiFormat,
           quality: apiQuality,
           removeBg: apiRemoveBg,
-          trimEmpty: true,
+          trimEmpty: apiRemoveBg,
           output: 'file',
         }),
       });

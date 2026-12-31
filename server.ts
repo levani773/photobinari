@@ -700,7 +700,7 @@ async function processAndSaveImage(params: {
     skipResize = false,
     removeBg = false,
     bgTolerance = 32,
-    trimEmpty = true,
+    trimEmpty = false,
   } = params;
   const originalBytes = inputBuffer.byteLength;
 
@@ -1468,7 +1468,7 @@ export async function createApiApp() {
       const quality = normalizeQuality(req.body?.quality);
       const removeBg = Boolean(req.body?.removeBg);
       const bgTolerance = Number(req.body?.bgTolerance) || 32;
-      const trimEmpty = req.body?.trimEmpty !== false;
+      const trimEmpty = Boolean(req.body?.trimEmpty);
 
       const { sourceUrl, buffer } = await resolveInputBuffer(rawUrl);
       const record = await processAndSaveImage({
@@ -1501,7 +1501,7 @@ export async function createApiApp() {
       const quality = normalizeQuality(req.body?.quality);
       const removeBg = Boolean(req.body?.removeBg);
       const bgTolerance = Number(req.body?.bgTolerance) || 32;
-      const trimEmpty = req.body?.trimEmpty !== false;
+      const trimEmpty = Boolean(req.body?.trimEmpty);
 
       const trimmed = rawCode.trim();
       if (format === 'auto' && (trimmed.startsWith('{') || trimmed.startsWith('['))) {
@@ -1571,7 +1571,7 @@ export async function createApiApp() {
       const quality = normalizeQuality(req.body?.quality);
       const removeBg = Boolean(req.body?.removeBg);
       const bgTolerance = Number(req.body?.bgTolerance) || 32;
-      const trimEmpty = req.body?.trimEmpty !== false;
+      const trimEmpty = Boolean(req.body?.trimEmpty);
 
       let payload: unknown;
       if (typeof rawJsonContent === 'string') {
@@ -1635,7 +1635,7 @@ export async function createApiApp() {
     const quality = normalizeQuality(req.body?.quality);
     const removeBg = Boolean(req.body?.removeBg);
     const bgTolerance = Number(req.body?.bgTolerance) || 32;
-    const trimEmpty = req.body?.trimEmpty !== false;
+    const trimEmpty = Boolean(req.body?.trimEmpty);
     const urls = rawUrls
       .filter((u): u is string => typeof u === 'string' && u.trim().length > 0)
       .slice(0, 10);
@@ -1874,7 +1874,7 @@ export async function createApiApp() {
           95,
           Math.max(8, Number(bodyObj.bgTolerance ?? q.bgTolerance) || 32)
         );
-        const trimEmpty = parseBoolParam(bodyObj.trimEmpty ?? q.trimEmpty, true);
+        const trimEmpty = parseBoolParam(bodyObj.trimEmpty ?? q.trimEmpty, false);
         const outputMode =
           String(bodyObj.output ?? q.output ?? 'file').toLowerCase() === 'json' ? 'json' : 'file';
         const shouldSave = parseBoolParam(bodyObj.save ?? q.save, false);
