@@ -2231,9 +2231,15 @@ export class ErrorOverlay {}
   });
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
+const currentFilePath =
+  typeof import.meta?.url === 'string' && import.meta.url.startsWith('file:')
+    ? fileURLToPath(import.meta.url)
+    : '';
 const isDirectRun =
-  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.resolve(currentFilePath);
+  !IS_SERVERLESS &&
+  Boolean(currentFilePath) &&
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === path.resolve(currentFilePath);
 
 if (isDirectRun) {
   startServer().catch((err) => {
