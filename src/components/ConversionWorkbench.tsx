@@ -953,7 +953,7 @@ export function ConversionWorkbench({ onConverted }: ConversionWorkbenchProps) {
             <div className="checkerboard-surface border border-slate-200 rounded-lg p-3 flex items-center justify-center shrink-0 min-h-[140px] md:max-w-[320px]">
               {!previewImgError ? (
                 <img
-                  src={latestResult.urlPath}
+                  src={latestResult.previewDataUri || latestResult.urlPath}
                   alt={`კონვერტირებული ${latestResult.width}px WebP — ${latestResult.filename}`}
                   referrerPolicy="no-referrer"
                   onError={() => setPreviewImgError(true)}

@@ -30,6 +30,7 @@ interface SavedImageRecord {
   webpBytes: number;
   savingsPercent: number;
   urlPath: string;
+  previewDataUri?: string;
   createdAt: string;
 }
 
@@ -802,6 +803,12 @@ async function processAndSaveImage(params: {
   };
 
   await enqueueIndexUpdate((items) => [record, ...items]);
+  if (webpBytes <= 512 * 1024) {
+    return {
+      ...record,
+      previewDataUri: `data:image/webp;base64,${webpBuffer.toString('base64')}`,
+    };
+  }
   return record;
 }
 

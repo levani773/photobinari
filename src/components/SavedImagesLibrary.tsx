@@ -288,7 +288,7 @@ export function SavedImagesLibrary({
                         >
                           {!brokenImages[item.id] ? (
                             <img
-                              src={item.urlPath}
+                              src={item.previewDataUri || item.urlPath}
                               alt={item.filename}
                               referrerPolicy="no-referrer"
                               onError={() =>
@@ -438,7 +438,7 @@ export function SavedImagesLibrary({
                 >
                   {!brokenImages[item.id] ? (
                     <img
-                      src={item.urlPath}
+                      src={item.previewDataUri || item.urlPath}
                       alt={item.filename}
                       referrerPolicy="no-referrer"
                       onError={() =>
@@ -577,7 +577,7 @@ export function SavedImagesLibrary({
 
             <div className="checkerboard-surface p-8 flex items-center justify-center border-b border-slate-200">
               <img
-                src={selectedItem.urlPath}
+                src={selectedItem.previewDataUri || selectedItem.urlPath}
                 alt={selectedItem.filename}
                 referrerPolicy="no-referrer"
                 className="max-w-full max-h-[360px] w-auto h-auto rounded shadow-sm"

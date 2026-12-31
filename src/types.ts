@@ -17,6 +17,7 @@ export interface SavedImageRecord {
   webpBytes: number;
   savingsPercent: number;
   urlPath: string;
+  previewDataUri?: string;
   createdAt: string;
 }
 

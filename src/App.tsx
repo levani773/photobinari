@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { RefreshCw } from 'lucide-react';
 import { ConversionWorkbench } from './components/ConversionWorkbench';
 import { SavedImagesLibrary } from './components/SavedImagesLibrary';
@@ -17,6 +17,7 @@ export default function App() {
   const [stats, setStats] = useState<StorageStats>(EMPTY_STATS);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const previewCacheRef = useRef<Map<string, string>>(new Map());
 
   const loadImages = useCallback(async (silent = false) => {
     if (!silent) setIsLoading(true);
@@ -26,7 +27,15 @@ export default function App() {
       const response = await fetch('/api/images');
       if (!response.ok) return;
       const data = await response.json();
-      setItems(Array.isArray(data.items) ? data.items : []);
+      const loadedItems: SavedImageRecord[] = Array.isArray(data.items)
+        ? data.items.map((item: SavedImageRecord) => {
+            const cachedPreview = previewCacheRef.current.get(item.id);
+            return cachedPreview && !item.previewDataUri
+              ? { ...item, previewDataUri: cachedPreview }
+              : item;
+          })
+        : [];
+      setItems(loadedItems);
       setStats(data.stats || EMPTY_STATS);
     } finally {
       setIsLoading(false);
@@ -40,6 +49,11 @@ export default function App() {
 
   function handleConverted(newRecords: SavedImageRecord[]) {
     if (newRecords.length === 0) return;
+    for (const rec of newRecords) {
+      if (rec.previewDataUri) {
+        previewCacheRef.current.set(rec.id, rec.previewDataUri);
+      }
+    }
     void loadImages(true);
   }
 
